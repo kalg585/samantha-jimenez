@@ -12,7 +12,8 @@
     sociales: [['Maquillaje social', '$130.000'], ['Maquillaje soft', '$140.000']],
     glam: [['Maquillaje Social Glam', '$160.000']],
     quince: [['Maquillaje de quinceañera', '$200.000']],
-    cursos: [['Curso a domicilio', '$280.000', 'por persona']],
+    // Kenny 14/12: «curso a domicilio esta bien. En el estudio 230»
+    cursos: [['Curso a domicilio', '$280.000', 'por persona'], ['Curso en el estudio', '$230.000', 'por persona']],
   };
   // Curso de automaquillaje (texto de Samantha, 14/12). Sin emojis, como el resto del portafolio.
   const CURSO = {
@@ -21,7 +22,7 @@
       'Diseño y definición de cejas', 'Técnicas de sombras y difuminado', 'Delineado y aplicación de pestañas',
       'Aplicación de rubor, contorno e iluminador', 'Labios y sellado del maquillaje'],
     incluye: ['Clase práctica y personalizada', 'Asesoría durante todo el proceso', 'Uso de mis productos profesionales',
-      'Técnicas adaptadas a cada rostro', 'Experiencia exclusiva en la comodidad de tu hogar', 'Obsequio', 'Certificado'],
+      'Técnicas adaptadas a cada rostro', 'Experiencia exclusiva en mi estudio o en la comodidad de tu hogar', 'Obsequio', 'Certificado'],
     // Kenny 14/12: «si se puede sola», domicilio «sujeto a la ubicacion».
     datos: [['Duración', '3 a 4 horas aproximadamente.'], ['Personas', 'Sola o con una amiga.'], ['Domicilio', 'Sujeto a tu ubicación.']],
   };
@@ -45,7 +46,7 @@
   let blindado = false;
   const waLink = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   const conBlindaje = () => (blindado ? ', blindado' : '');
-  const msgCurso = 'Hola Samantha, vi tu portafolio (Cursos). Quiero información del curso de automaquillaje personalizado a domicilio. ¿Qué fechas tienes disponibles?';
+  const msgCurso = 'Hola Samantha, vi tu portafolio (Cursos). Quiero información del curso de automaquillaje personalizado. ¿Qué fechas tienes disponibles?';
   const msgSeccion = (k) => SECC[k].curso ? msgCurso : `Hola Samantha, vi tu portafolio (${nombreLargo(k)}). Quiero cotizar un maquillaje para ${SECC[k].evento}${conBlindaje()}. ¿Qué fechas tienes disponibles?`;
   const msgLook = (k, n) => SECC[k].curso ? msgCurso : `Hola Samantha, vi tu portafolio y me gustó el look ${n} de ${nombreLargo(k)}. Quiero cotizarlo para ${SECC[k].evento}${conBlindaje()}. ¿Qué fechas tienes disponibles?`;
   const nombreLargo = (k) => SECC[k].nombre + (SECC[k].sub ? ' - ' + SECC[k].sub : '');
@@ -382,6 +383,10 @@
     ['Llega 5 o 10 minutos antes', 'Si te retrasas 5 minutos de tu hora pactada, tu cita se cancela inmediatamente.'],
     ['Anticipo del 50%', 'Para apartar tu cupo se abona el 50% por transferencia. Si ocurre una situación que te impida llegar a la cita, o si la pierdes por llegar tarde, el valor abonado no se reembolsa. Esta es nuestra política.'],
   ];
+  // Kenny 14/12: «Los domicilios solo se hacen por 3 personas minimo» «a excepcion de los curso»
+  const CITA_DOMICILIO = [
+    ['Mínimo 3 personas', 'El maquillaje a domicilio se hace para grupos de 3 personas o más. Los cursos son la excepción: el curso a domicilio lo puedes tomar sola o con una amiga.'],
+  ];
   function verCita() {
     const v = vistas.info; if (!v) return;
     v.className = 'info';
@@ -393,6 +398,8 @@
       <dl class="beneficios">${CITA_LISTA.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       <h2>Puntualidad y reserva</h2>
       <dl class="beneficios">${CITA_REGLAS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+      <h2>Servicio a domicilio</h2>
+      <dl class="beneficios">${CITA_DOMICILIO.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       <a class="barra-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${ICON.wa}Reserva tu cita por WhatsApp</a>`;
   }
 

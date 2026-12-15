@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samantha Jiménez · Makeup Studio</title>
+<meta name="description" content="Portafolio de maquillaje de Samantha Jiménez en Maicao, La Guajira: novias, quinceañeros, sociales, social glam y cursos de automaquillaje.">
+<link rel="icon" type="image/png" sizes="32x32" href="marca/icono_32.png"><link rel="icon" type="image/png" sizes="192x192" href="marca/icono_192.png"><link rel="apple-touch-icon" href="marca/icono_180.png">
+<meta name="theme-color" content="#EAD9BC">
+<link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css?v=20261214213244">
+<style>/* Opcion 9: Revista negra con tarjetas apiladas */
+.bri { background-color: var(--c); background-image: linear-gradient(135deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.3) 48%, rgba(255,255,255,0) 66%), url('marca/brillo.svg'); background-size: 100% 100%, 140px 140px; }
+.nombre img { width: 100%; height: auto; }
+.portada { overflow-x: clip; }
+html:has(#vista-portada:not([hidden])), body:has(#vista-portada:not([hidden])) { background: #0B0A0A; }.p9 { background: #0B0A0A; }
+.p9 .tapa { position: relative; height: 88dvh; min-height: 560px; overflow: hidden; }
+.p9 .tapa-foto { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.p9 .tapa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,10,0) 50%, rgba(11,10,10,.82) 80%, #0B0A0A 100%); }
+.p9 .cinta { position: absolute; z-index: 2; top: 20px; left: 20px; right: 20px; padding-bottom: 8px; border-bottom: 1px solid #1A1214; color: #1A1214; font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.p9 .pie-tapa { position: absolute; z-index: 2; left: 0; right: 0; bottom: 26px; }
+.p9 .nombre { width: 88%; margin: 0 auto; }
+.p9 .nom { color: #1A1214; font-family: 'Anton', sans-serif; font-size: 26px; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; text-align: left; }
+.p9 .nom small { display: block; font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.p9 .ficha { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: #1E1416; box-shadow: 0 0 0 3px rgba(255,255,255,.7); display: grid; place-items: center; }
+.p9 .ficha .foto-sec { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.p9 .ficha .sello-sec { width: 74%; }
+
+/* Kenny 14/12: «la 9 pero que se superponga un poco a la imagen»: las tarjetas montan sobre el pie de la foto. */
+.p9 .tapa { height: 86dvh; min-height: 600px; }
+.p9 .tapa::after { background: linear-gradient(180deg, rgba(11,10,10,0) 72%, #0B0A0A 100%); }  /* la foto ya viene fundida (tapa_ead9bc_antes.jpg); esto solo cubre pantallas anchas que recortan el pie */
+.p9 .pie-tapa { bottom: 112px; }
+.p9 .pie-tapa .escoge { margin: 20px 24px 0; color: var(--crema); }
+.p9 .pie-tapa .lugar { color: var(--crema); }
+.p9 .pila { position: relative; z-index: 3; margin: -88px 18px 0; }
+.p9 .carta { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 100%; height: 150px; padding: 18px 18px; border-radius: 18px; text-align: left;
+  box-shadow: 0 -12px 26px -12px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .45s var(--ease); }
+.p9 .carta + .carta { margin-top: -64px; }
+.p9 .carta:hover { transform: translateY(-6px); }
+</style>
+<style>
+/* Fondo 6: Champaña */
+html:has(#vista-portada:not([hidden])), body:has(#vista-portada:not([hidden])) { background: #D8BF94; }
+.p9 { background-color: #D8BF94; background-image: url('marca/brillo_suave.svg'), linear-gradient(180deg, #EAD9BC 0, #EAD9BC 760px, #D8BF94 100%); background-size: 140px 140px, 100% 100%; }
+.p9 .tapa::after { background: linear-gradient(180deg, rgba(234,217,188,0) 72%, #EAD9BC 100%); }
+
+/* Kenny 14/12: «Makeup Studio / Escoge... no se esta viendo bien» y el halo NO le gusto («esa sombras ai no me gusta»).
+   Sin sombra: letra oscura y la foto fundida antes (tapa_<hex>_antes.jpg) para que detras quede el color liso. */
+.p9 .pie-tapa .lugar { color: #1A1214; font-size: 15px; font-weight: 600; }
+.p9 .pie-tapa .escoge { color: #1A1214; font-size: 18px; font-weight: 500; }
+.p9 .carta { box-shadow: 0 -12px 26px -14px rgba(70,40,20,.5), inset 0 1px 0 rgba(255,255,255,.5); }
+.p9 .blindado-caja { background: rgba(255,255,255,.42); border-color: rgba(26,18,20,.22); color: #1A1214; box-shadow: 0 12px 30px -18px rgba(70,40,20,.45); }
+.p9 .blindado-caja b, .p9 .blindado-caja .escudo, .p9 .blindado-caja .flecha { color: #6B4C18; }
+.p9 .blindado-caja .txt > span { color: #3A2C24; }
+.p9 .blindado-caja u { text-decoration-color: #6B4C18; }
+.p9 .ayuda { color: #4A2E1A; }
+.p9 .contacto { border-top-color: rgba(26,18,20,.18); }
+.p9 .contacto a, .p9 .contacto .ig { color: #1A1214; }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samantha Jiménez · Makeup Studio">
+<meta property="og:description" content="Portafolio de maquillaje: novias, quinceañeros, sociales, social glam y cursos de automaquillaje.">
+<meta property="og:image" content="https://kalg585.github.io/samantha-jimenez/marca/vista_previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Samantha Jiménez, Makeup Studio: portafolio de maquillaje">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* Logo en la portada (Kenny 14/12) */ .p9 .nombre.logo-texto { width: 80%; margin: 0 auto 4px; } .p9 .pie-tapa .escoge { color: #1A1214; font-size: 18px; font-weight: 500; margin-top: 22px; }</style>
+</head>
+<body data-entrada="paleta">
+<main id="vista-portada" class="portada p9">
+  <div class="tapa">
+    <img class="tapa-foto" src="fotos/portada/tapa_ead9bc_antes.jpg?v=20261214213244" alt="Samantha Jiménez, maquilladora">
+    <p class="cinta">Portafolio de maquillaje</p>
+    <div class="pie-tapa"><h1 class="nombre logo-texto"><img src="marca/logo_texto_negro.png?v=20261214213244" alt="Samantha Jiménez, Makeup Studio"></h1><p class="escoge">Escoge una sección y mira looks y precios</p></div>
+  </div>
+  <nav class="pila" aria-label="Secciones">
+    <button data-sec="novias" class="carta bri" style="--c:#ECE4D6"><span class="nom">Novias<small>Matrimonios</small></span><span class="ficha"><img class="foto-sec" src="fotos/novias/ficha.jpg?v=20261214213244" alt="" loading="lazy"></span></button><button data-sec="quince" class="carta bri" style="--c:#A8C6E6"><span class="nom">Quinceañeros</span><span class="ficha"><img class="foto-sec" src="fotos/quince/ficha.jpg?v=20261214213244" alt="" loading="lazy"></span></button><button data-sec="sociales" class="carta bri" style="--c:#D9B77A"><span class="nom">Sociales</span><span class="ficha"><img class="foto-sec" src="fotos/sociales/ficha.jpg?v=20261214213244" alt="" loading="lazy"></span></button><button data-sec="glam" class="carta bri" style="--c:#D29C9C"><span class="nom">Social Glam</span><span class="ficha"><img class="foto-sec" src="fotos/glam/ficha.jpg?v=20261214213244" alt="" loading="lazy"></span></button><button data-sec="cursos" class="carta bri" style="--c:#C7B4D8"><span class="nom">Cursos<small>Automaquillaje</small></span><span class="ficha"><img class="foto-sec" src="fotos/cursos/ficha.jpg?v=20261214213244" alt="" loading="lazy"></span></button>
+  </nav>
+  <a class="blindado-caja" href="#/blindado">
+    <svg class="escudo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 33.5 8.6v10.2c0 8.3-5.7 14.9-13.5 17.7C12.2 33.7 6.5 27.1 6.5 18.8V8.6z" fill="rgba(217,183,122,.12)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 12.2c.6 3.6 2.1 5.1 5.7 5.7-3.6.6-5.1 2.1-5.7 5.7-.6-3.6-2.1-5.1-5.7-5.7 3.6-.6 5.1-2.1 5.7-5.7z" fill="currentColor"/></svg>
+    <span class="txt"><b>Maquillaje blindado</b><span>Cualquier look se puede hacer blindado por $50.000 adicionales, para que te dure mucho más tiempo.</span><u>Mira sus beneficios</u></span>
+    <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <a class="ayuda" href="#/preguntas">¿No sabes cuál escoger? Responde 4 preguntas</a>
+  <a class="ayuda cita-portada" href="#/cita">Antes de tu cita: recomendaciones</a>
+  <section class="opiniones" aria-labelledby="op-titulo"><h2 id="op-titulo">Lo que dicen mis clientas</h2><div class="op-fila"><figure class="op"><blockquote><p>Te escribo para agradecer por todo tu trabajo: nuestros maquillajes quedaron espectaculares, tus productos de excelente calidad, esa piel estuvo intacta por muchas horas a diferencia de otros maquillajes.</p></blockquote><figcaption>Clienta, por mensaje</figcaption></figure><figure class="op"><blockquote><p>Me encantó, haces magia con tus manos. Eres la mejor.</p></blockquote><figcaption>Clienta, por mensaje</figcaption></figure><figure class="op"><blockquote><p>Ay, gracias. Todavía tengo el maquillaje.</p></blockquote><figcaption>Clienta, por mensaje</figcaption></figure><figure class="op"><blockquote><p>Muchas gracias a ti por tu hermoso trabajo.</p></blockquote><figcaption>Clienta, por mensaje</figcaption></figure><figure class="op"><blockquote><p>Muchísimas gracias, todo muy lindo.</p></blockquote><figcaption>Clienta, por mensaje</figcaption></figure></div></section>
+  <footer class="contacto">
+    <a class="wa" href="https://wa.me/573042480314?text=Hola%20Samantha%2C%20vi%20tu%20portafolio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>304 248 0314</a><br>
+    <a class="ig" href="https://www.instagram.com/samanthajmakeup_/" target="_blank" rel="noopener" aria-label="Instagram de Samantha: @samanthajmakeup_"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig-g" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset=".05" stop-color="#FDF497"/><stop offset=".45" stop-color="#FD5949"/><stop offset=".6" stop-color="#D6249F"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig-g)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.8" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r=".95" fill="#fff"/></svg>@samanthajmakeup_</a>
+  </footer>
+  <a class="wa-flotante" href="https://wa.me/573042480314?text=Hola%20Samantha%2C%20vi%20tu%20portafolio." target="_blank" rel="noopener" aria-label="Escribir a Samantha por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</main>
+<div id="vista-seccion" hidden></div>
+<div id="vista-quiz" hidden></div>
+<div id="vista-info" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></symbol></svg>
+<script src="looks.js?v=20261214213244"></script>
+<script src="app.js?v=20261214213244"></script>
+</body>
+</html>

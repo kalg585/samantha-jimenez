@@ -407,6 +407,21 @@
       <a class="barra-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${ICON.wa}Reserva tu cita por WhatsApp</a>`;
   }
 
+  // ---------- contador de visitas (Kenny 15/12: «dale hagamoslo») ----------
+  // abacus.jasoncameron.dev: contador gratis sin cuenta, sin cookies ni datos de la persona; solo suma 1.
+  // Cuenta: visitas (1 por sesion), cada seccion abierta (1 por sesion) y cada toque en un boton de WhatsApp.
+  // Solo en la pagina publicada (no en las pruebas locales). Leerlo: tools/visitas.py
+  const CONTAR = /github\.io$/.test(location.hostname);
+  const contar = (clave, unaVez) => {
+    if (!CONTAR) return;
+    try { if (unaVez) { if (sessionStorage.getItem('c_' + clave)) return; sessionStorage.setItem('c_' + clave, '1'); } } catch (_) {}
+    fetch('https://abacus.jasoncameron.dev/hit/sjmakeup-portafolio/' + clave, { mode: 'cors', keepalive: true }).catch(() => {});
+  };
+  contar('visitas', true);
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href*="wa.me"]'); if (a) contar('whatsapp'); }, true);
+  window.addEventListener('hashchange', () => { const m = location.hash.match(/^#\/s\/(\w+)/); if (m) contar('seccion-' + m[1], true); });
+  { const m = location.hash.match(/^#\/s\/(\w+)/); if (m) contar('seccion-' + m[1], true); }
+
   // ---------- opiniones: carrusel que rueda solo y se puede deslizar (Kenny 14/12) ----------
   (function carruselOpiniones() {
     const fila = document.querySelector('.op-fila'); if (!fila) return;

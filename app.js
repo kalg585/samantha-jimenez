@@ -1,8 +1,9 @@
 (() => {
   const WA = '573042480314';
   const SECC = {
-    novias: { nombre: 'Novias', sub: 'Matrimonios', c: '#ECE4D6', tinta: '#1A1214', evento: 'mi matrimonio' },
-    quince: { nombre: 'Quinceañeros', c: '#A8C6E6', tinta: '#1A1214', evento: 'unos quince años' },
+    // Kenny 14/12: «El blindaje ya esta incluido en todos los de novia, igual que en las quinceaneras»
+    novias: { nombre: 'Novias', sub: 'Matrimonios', c: '#ECE4D6', tinta: '#1A1214', evento: 'mi matrimonio', blindajeIncluido: 'Todos los paquetes de novia incluyen el <b>blindaje</b>, para que tu maquillaje dure mucho más tiempo.' },
+    quince: { nombre: 'Quinceañeros', c: '#A8C6E6', tinta: '#1A1214', evento: 'unos quince años', blindajeIncluido: 'El maquillaje de quinceañera ya incluye el <b>blindaje</b>, para que dure mucho más tiempo.' },
     sociales: { nombre: 'Sociales', c: '#D9B77A', tinta: '#1A1214', evento: 'un evento social' },
     glam: { nombre: 'Social Glam', c: '#D29C9C', tinta: '#1A1214', evento: 'un evento social con mucho glam' },
     cursos: { nombre: 'Cursos', sub: 'Automaquillaje personalizado', c: '#C7B4D8', tinta: '#1A1214', curso: true },
@@ -45,10 +46,10 @@
   };
   let blindado = false;
   const waLink = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-  const conBlindaje = () => (blindado ? ', blindado' : '');
+  const conBlindaje = (k) => (blindado && !SECC[k].blindajeIncluido ? ', blindado' : '');
   const msgCurso = 'Hola Samantha, vi tu portafolio (Cursos). Quiero información del curso de automaquillaje personalizado. ¿Qué fechas tienes disponibles?';
-  const msgSeccion = (k) => SECC[k].curso ? msgCurso : `Hola Samantha, vi tu portafolio (${nombreLargo(k)}). Quiero cotizar un maquillaje para ${SECC[k].evento}${conBlindaje()}. ¿Qué fechas tienes disponibles?`;
-  const msgLook = (k, n) => SECC[k].curso ? msgCurso : `Hola Samantha, vi tu portafolio y me gustó el look ${n} de ${nombreLargo(k)}. Quiero cotizarlo para ${SECC[k].evento}${conBlindaje()}. ¿Qué fechas tienes disponibles?`;
+  const msgSeccion = (k) => SECC[k].curso ? msgCurso : `Hola Samantha, vi tu portafolio (${nombreLargo(k)}). Quiero cotizar un maquillaje para ${SECC[k].evento}${conBlindaje(k)}. ¿Qué fechas tienes disponibles?`;
+  const msgLook = (k, n) => SECC[k].curso ? msgCurso : `Hola Samantha, vi tu portafolio y me gustó el look ${n} de ${nombreLargo(k)}. Quiero cotizarlo para ${SECC[k].evento}${conBlindaje(k)}. ¿Qué fechas tienes disponibles?`;
   const nombreLargo = (k) => SECC[k].nombre + (SECC[k].sub ? ' - ' + SECC[k].sub : '');
 
   // ---------- paquetes de novia (texto de Samantha, 14/12; Kenny escogio la forma "invitacion de boda") ----------
@@ -61,13 +62,13 @@
     { nombre: 'Bridal Experience', valor: '$1.950.000', tono: 'champana',
       frase: 'La novia, su mamá y dos acompañantes, listas juntas en la habitación del hotel.',
       grupos: [{ t: '', items: ['Prueba de maquillaje y peinado de la novia (en mi estudio)', 'Maquillaje profesional para la novia',
-        'Peinado profesional para la novia', 'Maquillaje y peinado para la mamá', 'Maquillaje y peinado para dos acompañantes',
+        'Peinado profesional para la novia', 'Blindaje del maquillaje de la novia', 'Maquillaje y peinado para la mamá', 'Maquillaje y peinado para dos acompañantes',
         'Bata color champaña para la novia', 'Copa para brindar durante su preparación', 'Habitación de hotel para realizar los servicios',
         'Atención personalizada y acompañamiento durante el proceso de preparación'] }], importante: true },
     { nombre: 'Bridal Luxury Experience', valor: '$3.500.000', tono: 'noche',
       frase: 'Una experiencia exclusiva para una mañana inolvidable.',
       grupos: [
-        { t: 'Para la novia', items: ['Maquillaje profesional de larga duración', 'Peinado de novia personalizado',
+        { t: 'Para la novia', items: ['Maquillaje profesional de larga duración', 'Blindaje', 'Peinado de novia personalizado',
           'Prueba previa de maquillaje y peinado (en mi estudio)', 'Preparación especial de la piel antes del maquillaje',
           'Productos profesionales de alta gama', 'Pestañas postizas', 'Kit de retoque personal para la novia', 'Bata satinada color champaña',
           'Copas para brindar durante su preparación', 'Acompañamiento personalizado durante su arreglo', 'Cámara profesional para fotos y videos del proceso'] },
@@ -129,7 +130,7 @@
         ${PRECIOS[k] ? `<ul class="precios" aria-label="Precios">${PRECIOS[k].map(([n, p, x]) => `<li><span>${n}</span><b>${p}${x ? `<small>${x}</small>` : ''}</b></li>`).join('')}</ul>` : ''}
         ${S.curso ? htmlCurso() : ''}
         ${L.length > 1 ? `<p>${L.length} looks. Toca una foto para verla completa.</p>` : ''}
-        ${S.curso ? '' : `<label class="blindaje"><input type="checkbox" ${blindado ? 'checked' : ''}><span>Lo quiero <b>blindado</b>: +$50.000, dura mucho más tiempo${k === 'novias' ? ' (Bridal ya lo incluye)' : ''}</span></label>
+        ${S.curso ? '' : `${S.blindajeIncluido ? `<p class="blindaje incluido">${S.blindajeIncluido}</p>` : `<label class="blindaje"><input type="checkbox" ${blindado ? 'checked' : ''}><span>Lo quiero <b>blindado</b>: +$50.000, dura mucho más tiempo</span></label>`}
         <a class="que-es" href="#/blindado">¿Qué es el maquillaje blindado?</a>
 `}
         <a class="que-es cita-link" href="#/cita">Antes de tu cita: recomendaciones</a>
@@ -308,7 +309,7 @@
   });
 
   // ---------- preguntas ----------
-  const PREG = [
+  const PREG_TODAS = [
     { q: '¿Para qué es el maquillaje?', o: [['matrimonio', 'Mi matrimonio'], ['quince', 'Unos quince años'], ['otro', 'Un grado, cumpleaños u otro evento']] },
     { q: '¿El evento es de día o de noche?', o: [['dia', 'De día'], ['noche', 'De noche']] },
     { q: '¿Cómo lo quieres?', o: [['natural', 'Natural, que se vea como yo'], ['glam', 'Con más glam']] },
@@ -318,13 +319,15 @@
   function quiz(paso) {
     const v = vistas.quiz;
     v.className = 'quiz';
+    // novias y quinceaneras ya traen el blindaje: la pregunta 4 solo para «otro evento» (Kenny 14/12)
+    const PREG = resp[0] && resp[0] !== 'otro' ? PREG_TODAS.slice(0, 3) : PREG_TODAS;
     if (paso < PREG.length) {
       const P = PREG[paso];
       v.innerHTML = `<a class="volver" href="#">${ICON.atras}Inicio</a>
         <div class="progreso" aria-hidden="true">${PREG.map((_, j) => `<i class="${j <= paso ? 'si' : ''}"></i>`).join('')}</div>
         <h2>${P.q}</h2>${P.nota ? `<p class="nota-preg">${P.nota}</p>` : ''}
         <div class="opciones">${P.o.map(([k, t]) => `<button data-r="${k}">${t}</button>`).join('')}</div>
-        <p class="paso">Pregunta ${paso + 1} de ${PREG.length}</p>`;
+        <p class="paso">Pregunta ${paso + 1}${paso ? ` de ${PREG.length}` : ''}</p>`;  // el total depende de la 1a respuesta
       v.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => { resp[paso] = b.dataset.r; quiz(paso + 1); }));
       return;
     }
@@ -340,7 +343,8 @@
       <div class="resultado">
         ${L.length ? `<div class="mini">${L.map((x, i) => `<a href="#/s/${k}/${i + 1}"><img src="${x.mini}" alt="Look ${i + 1} de ${S.nombre}"></a>`).join('')}</div>` : ''}
         ${PRECIOS[k] ? `<ul class="precios-res">${PRECIOS[k].map(([n, p]) => `<li><span>${n}</span><b>${p}</b></li>`).join('')}</ul>` : ''}
-        ${k === 'novias' ? '<p class="nota-res">Mira los tres paquetes de novia con su precio.</p>' : ''}
+        ${k === 'novias' ? '<p class="nota-res">Mira los tres paquetes de novia con su precio. Todos incluyen el blindaje.</p>' : ''}
+        ${k === 'quince' ? '<p class="nota-res">El blindaje ya va incluido.</p>' : ''}
         <a class="ver-looks" href="#/s/${k}">${k === 'novias' ? 'Ver paquetes y video de Novias' : `Ver todos los looks de ${S.nombre}`}</a>
         <p class="mensaje">Este es el mensaje que le llega a Samantha:<br><span>«${msg}»</span></p>
         <a class="barra-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${ICON.wa}Enviar por WhatsApp</a>
@@ -363,7 +367,7 @@
     const msg = 'Hola Samantha, vi tu portafolio. Quiero cotizar un maquillaje blindado. ¿Qué fechas tienes disponibles?';
     v.innerHTML = `<a class="volver" href="#" data-atras>${ICON.atras}Volver</a>
       <h1>Maquillaje blindado</h1>
-      <p class="bajada">Se puede hacer en cualquier look por $50.000 adicionales, para que tu maquillaje dure mucho más tiempo.</p>
+      <p class="bajada">Se puede hacer en cualquier look por $50.000 adicionales, para que tu maquillaje dure mucho más tiempo. En novias y quinceañeras ya va incluido.</p>
       <h2>¿Qué beneficios tiene?</h2>
       <dl class="beneficios">${BENEF.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       <h2>¿En qué ocasiones se recomienda?</h2>
@@ -402,6 +406,30 @@
       <dl class="beneficios">${CITA_DOMICILIO.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
       <a class="barra-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${ICON.wa}Reserva tu cita por WhatsApp</a>`;
   }
+
+  // ---------- opiniones: carrusel que rueda solo y se puede deslizar (Kenny 14/12) ----------
+  (function carruselOpiniones() {
+    const fila = document.querySelector('.op-fila'); if (!fila) return;
+    const slides = [...fila.children], puntos = document.querySelector('.op-puntos');
+    if (puntos) puntos.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Ver opinión ${i + 1} de ${slides.length}"></button>`).join('');
+    const bots = puntos ? [...puntos.children] : [];
+    const pos = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+    let actual = 0, pausa = 0, visible = false;
+    const ir = (i) => { actual = (i + slides.length) % slides.length; fila.scrollTo({ left: pos(actual), behavior: 'smooth' }); };
+    const marcar = () => {
+      let mejor = 0;
+      slides.forEach((_, i) => { if (Math.abs(pos(i) - fila.scrollLeft) < Math.abs(pos(mejor) - fila.scrollLeft)) mejor = i; });
+      actual = mejor; bots.forEach((b, i) => b.classList.toggle('si', i === mejor));
+    };
+    fila.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+    const esperar = () => { pausa = Date.now() + 9000; };
+    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((ev) => fila.addEventListener(ev, esperar, { passive: true }));
+    bots.forEach((b, i) => b.addEventListener('click', () => { esperar(); ir(i); }));
+    marcar();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.5 }).observe(fila);
+    setInterval(() => { if (visible && !document.hidden && Date.now() > pausa) ir(actual + 1); }, 4000);
+  })();
 
   // ---------- rutas ----------
   let rutaActual = null, rutaPrevia = null;

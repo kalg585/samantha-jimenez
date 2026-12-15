@@ -289,3 +289,20 @@ img { display: block; max-width: 100%; }
 .cabeza .curso .curso-datos b { font-weight: 600; }
 .que-es.cita-link { display: block; width: fit-content; }
 .ayuda.cita-portada { margin-top: 8px; }
+/* Opiniones como capturas reales, una debajo de otra (Kenny 14/12) */
+.opiniones .op-nota { margin: 6px 24px 0; font-size: 15px; color: #5A4636; }
+.op-capturas { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 24px 10px; }
+.op-capturas img { display: block; height: auto; max-width: 100%; border-radius: 14px; box-shadow: 0 10px 22px -16px rgba(40, 24, 12, .7); }
+/* Novias y quinceaneras: el blindaje ya viene incluido (Kenny 14/12): linea de texto, sin casilla */
+.blindaje.incluido { display: block; cursor: default; line-height: 1.45; }
+/* Opiniones: carrusel de capturas recortadas al globo (Kenny 14/12: «que se vaya rodando a la derecha e izquierda») */
+.op-capturas { display: none; }
+.opiniones .op-fila { gap: 12px; padding: 16px 16px 8px; scroll-padding: 0 16px; align-items: center; scroll-behavior: smooth; outline: none; }
+.op-slide { flex: none; width: 92%; margin: 0; scroll-snap-align: start; display: flex; justify-content: center; align-items: center; }
+.op-slide img { display: block; height: auto; max-width: 100%; filter: drop-shadow(0 10px 14px rgba(60, 36, 20, .28)); }
+.op-puntos { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
+.op-puntos button { width: 26px; height: 26px; padding: 0; background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
+.op-puntos button::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: rgba(26, 18, 20, .25); transition: width .3s, background .3s; }
+.op-puntos button.si::before { width: 20px; background: #6B4C18; }
+/* Cajas de «¿No sabes cual escoger?» y «Antes de tu cita», como la del blindado (Kenny 14/12) */
+.blindado-caja.caja-extra { margin-top: 12px; }
